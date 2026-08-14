@@ -1,36 +1,61 @@
-<!-- EventPlanner -->
+# Vivacious Event Planner
 
-## About
+Cute pink & cream event-planning site for **Vivacious Event Planner** (Lahore) — glassmorphism UI, decor objects, Nikkah stage film, disco lighting, GSAP scroll cinema.
 
-A single page bootstrap template for event management company or wedding agency.
+## Stack
 
-<img src="assets/img/screenshot.png" width="400px" />
+- Next.js (App Router) + React + TypeScript + Tailwind CSS v4
+- GSAP + ScrollTrigger + `@gsap/react`
+- Lenis smooth scroll on desktop only
+- Three.js / R3F / Drei — soft pink hero orbs (desktop only)
+- Framer Motion — mobile menu + scroll-to-top
+- Lucide icons
+- Theme: deep/light pink + cream white, Quicksand + Nunito
 
-## Live Demo
+## Develop
 
-https://eventplanner-template.netlify.app/
+```bash
+npm install
+npm run dev
+```
 
-## Built With
+```bash
+npm run build
+npm start
+```
 
-List of major frameworks or technology used to build this project.
+## Edit content
 
-- [Bootstrap 5](https://getbootstrap.com)
-- [SCSS](https://sass-lang.com)
-- [Bootstrap Icons](https://icons.getbootstrap.com)
-- [gLightBox](https://biati-digital.github.io/glightbox/#)
+All copy, contact, services, stats, and package ballparks live in:
 
-## Features
+`src/lib/content.ts`
 
-- Hero Section
-- Gallery Lightbox
-- Contact Form
-- Google Map
-- Whatsapp Button
-- 100% Responsive Layout Design
-- Smooth Scrolling
+## Homepage film — section order
 
-<!-- LICENSE -->
+1. **Hero** — floating decor + glass card (+ desktop pink WebGL orbs)
+2. **Decor** — roses, balloons, ribbons, lanterns (glassmorphism cards)
+3. **Nikkah stage** — scroll builds floor → arch → pillars → seats → glow
+4. **Disco lights** — disco ball, beams, party fog (navbar party mode)
+5. **Services** — Mehndi / Nikkah / Birthday reel
+6. **Stats** — pink particle pop
+7. **Process** — sweet chat → sparkle
+8. **Portfolio** — horizontal scrub (desktop)
+9. **Testimonials** — one quote at a time on mobile
+10. **Inquiry** — cute package estimator + WhatsApp
 
-## License
+Also: `/about`, `/gallery`, loader, WhatsApp FAB, scroll-to-top, footer.
 
-Distributed under the MIT License. See `LICENSE` for more information.
+## Tweaking pins & colors
+
+| What | Where |
+|------|--------|
+| Pin travel lengths | Each section’s `pinDistance("+=N%", …)` call |
+| Scrub softness | `scrubFeel(desktop, mobile)` in `src/lib/gsap.ts` |
+| Brand colors | `--pink-deep`, `--pink-hot`, `--cream` in `src/app/globals.css` |
+| Breakpoint | `768px` via `gsap.matchMedia` / `isMobileViewport()` |
+
+## Business defaults (from existing site)
+
+- Phone / WhatsApp: `+92 324 4449 229`
+- Address: `#86 Main Boulevard, Sami Town, Lahore`
+- Instagram: `@vivaciouseventplanner`

@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+:root {
+  --pink-deep: #9d174d;
+  --pink-hot: #db2777;
+  --pink-mid: #f472b6;
+  --pink-soft: #fbcfe8;
+  --pink-mist: #fce7f3;
+  --cream: #fffaf7;
+  --cream-warm: #fff1eb;
+  --white-glass: rgba(255, 255, 255, 0.55);
+  --ink: #4a1d2f;
+  --ink-muted: rgba(74, 29, 47, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --shadow-soft: 0 18px 50px rgba(190, 24, 93, 0.12);
+  --font-display-family: var(--font-quicksand), ui-rounded, system-ui, sans-serif;
+  --font-body-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-pink-deep: var(--pink-deep);
+  --color-pink-hot: var(--pink-hot);
+  --color-pink-mid: var(--pink-mid);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-mist: var(--pink-mist);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body-family);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display-family);
+  letter-spacing: -0.02em;
+}
+
+.page-shell {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%, rgba(244, 114, 182, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 35% at 90% 10%, rgba(251, 207, 232, 0.55), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 50% 100%, rgba(255, 241, 235, 0.9), transparent 60%),
+    var(--cream);
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  border-radius: 1.5rem;
+}
+
+.glass-pink {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(252, 231, 243, 0.55)
+  );
+  border: 1px solid rgba(244, 114, 182, 0.28);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border-radius: 1.5rem;
+}
+
+.soft-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section-pad {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.btn-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--pink-hot), var(--pink-deep));
+  color: white;
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  box-shadow: 0 12px 30px rgba(219, 39, 119, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-pink:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(219, 39, 119, 0.4);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(219, 39, 119, 0.35);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--pink-deep);
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.float-y {
+  animation: float-y 4.5s ease-in-out infinite;
+}
+
+.float-y-slow {
+  animation: float-y 6.5s ease-in-out infinite;
+}
+
+.sparkle-twinkle {
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.whatsapp-pulse {
+  animation: whatsapp-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes whatsapp-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-y,
+  .float-y-slow,
+  .sparkle-twinkle,
+  .whatsapp-pulse {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(244, 114, 182, 0.35);
+  color: var(--pink-deep);
+}
