@@ -79,9 +79,11 @@ export function DiscoSection() {
       className="section-pad relative bg-gradient-to-b from-[#3b0a24] via-[#5b1038] to-[#2a0618] text-white"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="disco-spot absolute left-[10%] top-[20%] h-40 w-40 rounded-full bg-pink-500/30 blur-3xl" />
-        <div className="disco-spot absolute right-[15%] top-[30%] h-48 w-48 rounded-full bg-fuchsia-400/25 blur-3xl" />
-        <div className="disco-spot absolute bottom-[20%] left-[40%] h-56 w-56 rounded-full bg-rose-300/20 blur-3xl" />
+        <div className="disco-spot absolute left-[10%] top-[20%] h-40 w-40 rounded-full bg-pink-500/35 blur-3xl" />
+        <div className="disco-spot absolute right-[15%] top-[30%] h-48 w-48 rounded-full bg-fuchsia-400/30 blur-3xl" />
+        <div className="disco-spot absolute bottom-[20%] left-[40%] h-56 w-56 rounded-full bg-rose-300/25 blur-3xl" />
+        <div className="disco-spot absolute left-[55%] top-[8%] h-32 w-32 rounded-full bg-white/20 blur-2xl" />
+        <div className="disco-spot absolute right-[8%] bottom-[12%] h-44 w-44 rounded-full bg-pink-200/20 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-24 md:grid-cols-2 md:px-8">

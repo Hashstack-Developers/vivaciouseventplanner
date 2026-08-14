@@ -25,21 +25,32 @@ export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Pin travel distance helper — shorter on mobile. */
-export function pinDistance(desktop: string, mobile?: string) {
-  return isMobileViewport() ? (mobile ?? desktop) : desktop;
+function stretchPin(value: string, factor: number) {
+  const match = value.match(/^\+=(\d+)%$/);
+  if (!match) return value;
+  return `+=${Math.round(Number(match[1]) * factor)}%`;
 }
 
-/** Scrub feel — softer on mobile. */
+/** Pin travel distance helper — shorter on mobile, stretched so scenes linger. */
+export function pinDistance(desktop: string, mobile?: string) {
+  return isMobileViewport()
+    ? stretchPin(mobile ?? desktop, 1.35)
+    : stretchPin(desktop, 1.55);
+}
+
+/** Scrub feel — silkier follow, a bit more lag so motion does not snap. */
 export function scrubFeel(desktop: number | boolean = 1, mobile: number | boolean = 0.6) {
-  return isMobileViewport() ? mobile : desktop;
+  if (typeof desktop === "boolean" || typeof mobile === "boolean") {
+    return isMobileViewport() ? mobile : desktop;
+  }
+  return isMobileViewport() ? Math.min(mobile * 1.35, 1.15) : desktop * 1.25;
 }
 
 /** Shared pin extras — anticipatePin; mobile gets overlap guards. */
 export function pinExtras(anticipate = 1) {
   const base = { anticipatePin: anticipate };
   if (isMobileViewport()) {
-    return { ...base, preventOverlaps: true, fastScrollEnd: true };
+    return { ...base, preventOverlaps: true, fastScrollEnd: false };
   }
   return base;
 }

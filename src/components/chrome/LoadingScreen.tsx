@@ -260,6 +260,9 @@ export function LoadingScreen() {
       gsap.set(".loader-brand", { autoAlpha: 0, scale: 0.85 });
       gsap.set(".loader-tag", { autoAlpha: 0, y: 8 });
       gsap.set(".loader-heart-pop", { scale: 0, autoAlpha: 0, y: 16 });
+      gsap.set(".loader-iris", { clipPath: "circle(0% at 50% 50%)" });
+      gsap.set(".loader-orb", { autoAlpha: 0, scale: 0.15 });
+      gsap.set(".loader-ring", { autoAlpha: 0, scale: 0.25, xPercent: -50, yPercent: -50 });
       gsap.set(".loader-bride", {
         xPercent: -50,
         x: -startX,
@@ -336,8 +339,50 @@ export function LoadingScreen() {
           "-=0.5",
         )
         .to(".loader-tag", { autoAlpha: 1, y: 0, duration: 0.35 }, "-=0.2")
-        .to({}, { duration: vw < 768 ? 0.7 : 1 })
-        .to(".loader-root", { autoAlpha: 0, duration: 0.5, ease: "power2.inOut" });
+        .to({}, { duration: vw < 768 ? 0.55 : 0.8 })
+        .fromTo(
+          ".loader-ring",
+          { autoAlpha: 0, scale: 0.2, xPercent: -50, yPercent: -50 },
+          {
+            autoAlpha: 0.9,
+            scale: 1.05,
+            xPercent: -50,
+            yPercent: -50,
+            duration: 0.4,
+            stagger: 0.06,
+            ease: "power2.out",
+          },
+        )
+        .fromTo(
+          ".loader-orb",
+          { autoAlpha: 0, scale: 0.12 },
+          { autoAlpha: 1, scale: 1, duration: 0.45, stagger: 0.05, ease: "power2.out" },
+          "<+0.05",
+        )
+        .to(
+          ".loader-iris",
+          { clipPath: "circle(160% at 50% 50%)", duration: 0.5, ease: "power3.in" },
+          "<",
+        )
+        .to([".loader-brand", ".loader-tag"], { autoAlpha: 0, duration: 0.25 }, "<")
+        .to(
+          ".loader-orb",
+          { autoAlpha: 0, scale: 1.4, duration: 0.35, stagger: 0.03, ease: "power2.in" },
+        )
+        .to(
+          ".loader-ring",
+          {
+            autoAlpha: 0,
+            scale: 1.6,
+            xPercent: -50,
+            yPercent: -50,
+            duration: 0.35,
+            stagger: 0.03,
+            ease: "power2.in",
+          },
+          "<",
+        )
+        .to(root, { autoAlpha: 0, duration: 0.45, ease: "power2.inOut" }, "-=0.15");
     }, root);
 
     return () => {
@@ -387,7 +432,7 @@ export function LoadingScreen() {
 
       {L && (
         <div
-          className="loader-heart-pop pointer-events-none absolute left-1/2 z-30 -translate-x-1/2"
+          className="loader-heart-pop pointer-events-none invisible absolute left-1/2 z-30 -translate-x-1/2 opacity-0"
           style={{
             bottom: heartBottom,
             fontSize: L.heartSize,
@@ -407,7 +452,7 @@ export function LoadingScreen() {
             className="relative mx-auto w-full overflow-visible"
             style={{ height: L.spriteH, maxWidth: "100%" }}
           >
-            <div className="loader-bride absolute bottom-0 left-1/2 will-change-transform">
+            <div className="loader-bride absolute bottom-0 left-1/2 will-change-transform opacity-0">
               <WalkSprite
                 frames={BRIDE_FRAMES}
                 playing={walking && ready}
@@ -417,7 +462,7 @@ export function LoadingScreen() {
               />
             </div>
 
-            <div className="loader-groom absolute bottom-0 left-1/2 will-change-transform">
+            <div className="loader-groom absolute bottom-0 left-1/2 will-change-transform opacity-0">
               <WalkSprite
                 frames={GROOM_FRAMES}
                 playing={walking && ready}
@@ -458,16 +503,26 @@ export function LoadingScreen() {
       )}
 
       <canvas ref={fxRef} className="pointer-events-none absolute inset-0 z-30 h-full w-full" />
-      <div className="loader-flash pointer-events-none absolute inset-0 z-40 bg-white" />
+      <div className="loader-iris pointer-events-none absolute inset-0 z-[55] bg-[#050308]" />
+      <div className="pointer-events-none absolute inset-0 z-[56]">
+        <div className="loader-ring absolute left-1/2 top-1/2 h-[18vmin] w-[18vmin] rounded-full border border-white/30 opacity-0" />
+        <div className="loader-ring absolute left-1/2 top-1/2 h-[34vmin] w-[34vmin] rounded-full border border-white/25 opacity-0" />
+        <div className="loader-ring absolute left-1/2 top-1/2 h-[52vmin] w-[52vmin] rounded-full border border-white/20 opacity-0" />
+        <div className="loader-orb absolute left-[12%] top-[18%] h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.28),transparent_70%)] opacity-0 md:h-52 md:w-52" />
+        <div className="loader-orb absolute right-[10%] top-[22%] h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(251,207,232,0.22),transparent_70%)] opacity-0 md:h-40 md:w-40" />
+        <div className="loader-orb absolute left-[22%] bottom-[16%] h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.2),transparent_70%)] opacity-0 md:h-60 md:w-60" />
+        <div className="loader-orb absolute right-[18%] bottom-[20%] h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(244,114,182,0.2),transparent_70%)] opacity-0 md:h-48 md:w-48" />
+        <div className="loader-orb absolute left-[46%] top-[38%] h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.26),transparent_70%)] opacity-0 md:h-36 md:w-36" />
+      </div>
 
       <div className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-4 text-center">
         <p
-          className="loader-brand font-display font-bold text-[var(--pink-deep)]"
+          className="loader-brand invisible font-display font-bold text-[var(--pink-deep)] opacity-0"
           style={{ fontSize: L?.brandSize ?? "2.5rem", lineHeight: 1.1 }}
         >
           {brand.shortName}
         </p>
-        <p className="loader-tag mt-3 max-w-[90vw] text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--pink-hot)] sm:text-xs md:text-sm">
+        <p className="loader-tag invisible mt-3 max-w-[90vw] text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--pink-hot)] opacity-0 sm:text-xs md:text-sm">
           Your celebration starts now ✨
         </p>
       </div>

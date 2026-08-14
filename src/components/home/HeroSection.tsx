@@ -1,11 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import {
-  canUseWebGL,
   gsap,
   pinDistance,
   pinExtras,
@@ -14,22 +13,52 @@ import {
   scrubFeel,
 } from "../../lib/gsap";
 import { brand, hero } from "../../lib/content";
-import { dispatchBlush } from "../../lib/nav-theme";
+import { dispatchParty } from "../../lib/nav-theme";
 
-const HeroCanvas = dynamic(
-  () => import("../three/HeroCanvas").then((m) => m.HeroCanvas),
-  { ssr: false },
-);
+const FILM = [
+  {
+    src: "/images/hero-image.webp",
+    title: "The walk-in",
+    line: "Every celebration starts with a first look.",
+  },
+  {
+    src: "/images/gallery/event-wedding.webp",
+    title: "Mehndi nights",
+    line: "Colour, dhol, and a floor that dances with you.",
+  },
+  {
+    src: "/images/gallery/gallery-2.jpg",
+    title: "Nikkah vows",
+    line: "A stage built like a film — florals, light, hush.",
+  },
+  {
+    src: "/images/gallery/event-birthday.webp",
+    title: "Pretty parties",
+    line: "Birthdays and soirées dressed to feel unforgettable.",
+  },
+  {
+    src: "/images/gallery/gallery-1.jpg",
+    title: "The afterglow",
+    line: "Tables, candles, and the last slow song.",
+  },
+] as const;
 
-const FLOATIES = ["🌹", "🎈", "✨", "🎀", "💕", "🌸", "🕯️", "💫"];
+function shotFromProgress(progress: number) {
+  const n = FILM.length;
+  return Math.min(n - 1, Math.floor(progress * n * 0.999));
+}
 
 export function HeroSection() {
   const root = useRef<HTMLElement>(null);
-  const [webgl, setWebgl] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const filmRef = useRef<HTMLDivElement>(null);
+  const [shot, setShot] = useState(0);
+  const shotRef = useRef(0);
 
   useEffect(() => {
-    setWebgl(canUseWebGL());
+    FILM.forEach((clip) => {
+      const img = new window.Image();
+      img.src = clip.src;
+    });
   }, []);
 
   useGSAP(
@@ -39,77 +68,86 @@ export function HeroSection() {
       if (!el) return;
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 768px)", () => {
-        dispatchBlush();
+      const playFilm = (pinEnd: string, scrub: number | boolean) => {
+        dispatchParty();
+
+        const shots = el.querySelectorAll<HTMLElement>(".hero-film-shot");
+        gsap.set(shots, { autoAlpha: 0, scale: 1, x: 0 });
+        shots.forEach((s, i) => {
+          s.style.zIndex = String(i);
+        });
+        if (shots[0]) gsap.set(shots[0], { autoAlpha: 1, scale: 1 });
+
         if (prefersReducedMotion()) {
-          gsap.set([".hero-title", ".hero-sub", ".hero-cta", ".hero-float"], {
+          gsap.set([".hero-copy", ".hero-cta", ".hero-kicker"], {
             autoAlpha: 1,
             y: 0,
+          });
+          shots.forEach((s, i) => {
+            gsap.set(s, { autoAlpha: i === 0 ? 1 : 0 });
           });
           return;
         }
 
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: el,
-              start: "top top",
-              end: pinDistance("+=320%", "+=100%"),
-              scrub: scrubFeel(1, 0.5),
-              pin: true,
-              ...pinExtras(1),
-              onUpdate: (self) => setProgress(self.progress),
-              onEnter: () => dispatchBlush(),
-              onEnterBack: () => dispatchBlush(),
+        gsap.set(".hero-progress", { scaleX: 0, transformOrigin: "left center" });
+
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: el,
+            start: "top top",
+            end: pinEnd,
+            scrub,
+            pin: true,
+            ...pinExtras(1),
+            onEnter: () => dispatchParty(),
+            onEnterBack: () => dispatchParty(),
+            onUpdate: (self) => {
+              const next = shotFromProgress(self.progress);
+              if (next === shotRef.current) return;
+              shotRef.current = next;
+              setShot(next);
             },
-          })
-          .fromTo(
-            ".hero-float",
-            { y: 80, autoAlpha: 0, scale: 0.7 },
-            {
-              y: (i: number) => -40 - i * 12,
-              autoAlpha: 1,
-              scale: 1,
-              stagger: 0.08,
-              duration: 1.2,
-              ease: "none",
-            },
-          )
-          .fromTo(
-            ".hero-title",
-            { y: 50, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.9, ease: "none" },
-            0.2,
-          )
-          .fromTo(
-            ".hero-sub",
-            { y: 30, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.8, ease: "none" },
-            0.45,
-          )
-          .fromTo(
-            ".hero-cta",
-            { y: 24, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.7, ease: "none" },
-            0.65,
-          )
-          .to(".hero-glass", { y: -20, duration: 0.8, ease: "none" }, 1.2);
+          },
+        });
+
+        const hold = 1.15;
+        shots.forEach((shotEl, i) => {
+          if (i === 0) {
+            tl.fromTo(
+              shotEl,
+              { scale: 1 },
+              { scale: 1.1, duration: hold, ease: "none" },
+              0,
+            );
+            return;
+          }
+          const at = i * hold;
+          tl.to(
+            shots[i - 1],
+            { autoAlpha: 0, scale: 1.16, duration: hold * 0.55, ease: "none" },
+            at - hold * 0.2,
+          ).fromTo(
+            shotEl,
+            { autoAlpha: 0, scale: 1.02 },
+            { autoAlpha: 1, scale: 1.1, duration: hold * 0.55, ease: "none" },
+            at - hold * 0.2,
+          );
+        });
+
+        tl.to(
+          ".hero-progress",
+          { scaleX: 1, duration: shots.length * hold, ease: "none" },
+          0,
+        );
+      };
+
+      mm.add("(min-width: 768px)", () => {
+        playFilm(pinDistance("+=560%"), scrubFeel(1.15, 0.8));
       });
 
       mm.add("(max-width: 767px)", () => {
-        dispatchBlush();
-        gsap.fromTo(
-          [".hero-title", ".hero-sub", ".hero-cta", ".hero-float"],
-          { y: 20, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            stagger: 0.08,
-            duration: 0.65,
-            ease: "power2.out",
-            clearProps: "all",
-          },
-        );
+        playFilm(pinDistance("+=380%", "+=380%"), scrubFeel(0.9, 0.9));
       });
 
       return () => mm.revert();
@@ -117,59 +155,100 @@ export function HeroSection() {
     { scope: root },
   );
 
+  const active = FILM[shot];
+
   return (
     <section
       id="hero"
       ref={root}
-      className="section-pad relative bg-gradient-to-b from-[#fff5f8] via-[var(--cream)] to-[#ffe8f0]"
+      className="relative min-h-[100svh] overflow-hidden bg-[#1a0a10] text-white"
     >
-      <div className="soft-blob left-[-10%] top-[10%] h-72 w-72 bg-pink-300/40" />
-      <div className="soft-blob right-[-5%] top-[30%] h-80 w-80 bg-rose-200/50" />
+      {/* Film — scroll-scrubbed crossfade + Ken Burns */}
+      <div ref={filmRef} className="absolute inset-0 overflow-hidden">
+        {FILM.map((clip) => (
+          <img
+            key={clip.src}
+            src={clip.src}
+            alt={clip.title}
+            className="hero-film-shot absolute inset-0 h-full w-full object-cover object-[center_30%] will-change-transform"
+            draggable={false}
+          />
+        ))}
+      </div>
 
-      {webgl && (
-        <div className="pointer-events-none absolute inset-0 hidden opacity-70 md:block">
-          <HeroCanvas progress={progress} />
-        </div>
-      )}
+      {/* Light cinematic wash — photos must stay readable */}
+      <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-[#1a0a10]/70 via-[#1a0a10]/15 to-[#1a0a10]/25" />
+      <div className="pointer-events-none absolute inset-0 z-[3] bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(26,10,16,0.28)_100%)]" />
 
-      {FLOATIES.map((e, i) => (
-        <span
-          key={i}
-          className={`hero-float pointer-events-none absolute text-2xl md:text-4xl ${
-            i % 2 === 0 ? "float-y" : "float-y-slow"
-          }`}
-          style={{
-            left: `${8 + ((i * 12) % 84)}%`,
-            top: `${12 + ((i * 17) % 70)}%`,
-            opacity: 0.85,
-          }}
-          aria-hidden
-        >
-          {e}
-        </span>
-      ))}
-
-      <div className="hero-glass relative z-10 mx-auto w-full max-w-3xl px-4 py-28 text-center md:px-8 md:py-32">
-        <div className="glass-pink mx-auto p-8 md:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[var(--pink-hot)]">
-            {brand.city} · Event magic
-          </p>
-          <h1 className="hero-title mt-4 font-display text-4xl font-bold text-[var(--pink-deep)] md:text-6xl">
+      <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-5 pb-8 pt-24 md:px-12 md:pb-10 lg:px-16">
+        <p className="hero-kicker text-[11px] font-bold uppercase tracking-[0.32em] text-pink-200 md:text-xs">
+          {brand.city} · Event film
+        </p>
+        <div className="hero-copy mt-3 max-w-3xl">
+          <h1 className="font-display text-[2.6rem] font-bold leading-[0.95] tracking-tight text-white drop-shadow-md md:text-7xl lg:text-8xl">
             {brand.shortName}
           </h1>
-          <p className="hero-sub mt-4 font-display text-xl font-semibold text-[var(--ink)] md:text-2xl">
+          <p className="mt-4 max-w-xl font-display text-lg font-semibold text-pink-100 md:text-2xl">
             {hero.headline}
           </p>
-          <p className="hero-sub mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--ink-muted)] md:text-base">
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80 md:text-base">
             {hero.support}
           </p>
-          <div className="hero-cta mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href={hero.ctaPrimary.href} className="btn-pink">
-              {hero.ctaPrimary.label}
-            </Link>
-            <Link href={hero.ctaSecondary.href} className="btn-ghost">
-              {hero.ctaSecondary.label}
-            </Link>
+        </div>
+
+        <div className="hero-cta mt-7 flex flex-wrap items-center gap-3">
+          <Link href={hero.ctaPrimary.href} className="btn-pink">
+            {hero.ctaPrimary.label}
+          </Link>
+          <Link
+            href={hero.ctaSecondary.href}
+            className="rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+          >
+            {hero.ctaSecondary.label}
+          </Link>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-display text-[10px] uppercase tracking-[0.28em] text-pink-300">
+              Scene {String(shot + 1).padStart(2, "0")} / {String(FILM.length).padStart(2, "0")}
+            </p>
+            <p className="hero-scene-copy mt-1 text-sm font-semibold text-white md:text-base">
+              {active.title} — {active.line}
+            </p>
+            <div className="mt-3 h-[3px] w-48 overflow-hidden rounded-full bg-white/25 md:w-72">
+              <div
+                className="hero-progress h-full origin-left rounded-full bg-gradient-to-r from-pink-300 to-[var(--pink-hot)]"
+              />
+            </div>
+            <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-white/60">
+              Scroll slowly — scenes fade with you
+            </p>
+          </div>
+
+          {/* Always-visible reel so every shot is obvious */}
+          <div className="flex gap-2 overflow-x-auto pb-1">
+            {FILM.map((clip, i) => (
+              <div
+                key={clip.src}
+                className={`relative h-16 w-[4.5rem] shrink-0 overflow-hidden rounded-lg ring-2 transition md:h-20 md:w-24 ${
+                  shot === i
+                    ? "ring-pink-300"
+                    : "ring-white/25 opacity-70"
+                }`}
+              >
+                <Image
+                  src={clip.src}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="96px"
+                />
+                <span className="absolute bottom-0.5 left-1 text-[9px] font-bold text-white drop-shadow">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

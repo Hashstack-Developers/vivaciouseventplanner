@@ -22,9 +22,11 @@ export function SmoothScrollProvider({
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 2.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -9 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.48,
+      touchMultiplier: 0.85,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

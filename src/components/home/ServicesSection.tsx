@@ -24,8 +24,8 @@ export function ServicesSection() {
       if (!el || prefersReducedMotion()) return;
 
       const cards = gsap.utils.toArray<HTMLElement>(".service-slide");
-      gsap.set(cards, { autoAlpha: 0, y: 28 });
-      gsap.set(cards[0], { autoAlpha: 1, y: 0 });
+      gsap.set(cards, { autoAlpha: 0, y: 28, scale: 0.96 });
+      gsap.set(cards[0], { autoAlpha: 1, y: 0, scale: 1 });
       gsap.set(".service-bar", {
         scaleX: 1 / cards.length,
         transformOrigin: "left center",
@@ -46,8 +46,12 @@ export function ServicesSection() {
 
       cards.forEach((_, i) => {
         if (i === 0) return;
-        tl.to(cards[i - 1], { autoAlpha: 0, y: -18, duration: 0.45, ease: "none" }, i)
-          .to(cards[i], { autoAlpha: 1, y: 0, duration: 0.45, ease: "none" }, i)
+        tl.to(
+          cards[i - 1],
+          { autoAlpha: 0, y: -18, scale: 0.96, duration: 0.45, ease: "none" },
+          i,
+        )
+          .to(cards[i], { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "none" }, i)
           .to(
             ".service-bar",
             { scaleX: (i + 1) / cards.length, duration: 0.45, ease: "none" },
