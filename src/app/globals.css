@@ -216,6 +216,22 @@ h4,
   opacity: 1;
 }
 
+.decor-film-shot {
+  opacity: 0;
+}
+
+.decor-film-shot:first-child {
+  opacity: 1;
+}
+
+.decor-type-row {
+  opacity: 0;
+}
+
+.decor-type-row:first-child {
+  opacity: 1;
+}
+
 .hero-black-veil {
   position: absolute;
   inset: 0;

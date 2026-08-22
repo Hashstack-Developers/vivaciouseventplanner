@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { brand, navLinks } from "../../lib/content";
+import { brand, contact, navLinks } from "../../lib/content";
 import { useNavTheme } from "../../lib/nav-theme";
 
 export function Navbar() {
@@ -47,9 +47,14 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/#inquiry" className="btn-pink !px-4 !py-2 text-sm">
+          <a
+            href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-pink !px-4 !py-2 text-sm"
+          >
             Book now
-          </Link>
+          </a>
         </nav>
 
         <button

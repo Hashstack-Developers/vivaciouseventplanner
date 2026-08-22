@@ -197,9 +197,14 @@ export function HeroSection() {
         </div>
 
         <div className="hero-cta mt-7 flex flex-wrap items-center gap-3">
-          <Link href={hero.ctaPrimary.href} className="btn-pink">
+          <a
+            href={hero.ctaPrimary.href}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-pink"
+          >
             {hero.ctaPrimary.label}
-          </Link>
+          </a>
           <Link
             href={hero.ctaSecondary.href}
             className="rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"

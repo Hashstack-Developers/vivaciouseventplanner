@@ -7,7 +7,7 @@ import { StatsSection } from "../components/home/StatsSection";
 import { ProcessSection } from "../components/home/ProcessSection";
 import { PortfolioSection } from "../components/home/PortfolioSection";
 import { TestimonialsSection } from "../components/home/TestimonialsSection";
-import { InquirySection } from "../components/home/InquirySection";
+// import { InquirySection } from "../components/home/InquirySection";
 
 export default function HomePage() {
   return (
@@ -21,7 +21,9 @@ export default function HomePage() {
       <ProcessSection />
       <PortfolioSection />
       <TestimonialsSection />
+      {/* Hidden for now — uncomment import + this to show "Book the vibe"
       <InquirySection />
+      */}
     </>
   );
 }

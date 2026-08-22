@@ -34,24 +34,76 @@ export const navLinks = [
   { href: "/#services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about", label: "About" },
-  { href: "/#inquiry", label: "Book" },
+  { href: "https://wa.me/923244449229?text=Hello!%20I'd%20love%20to%20plan%20a%20cute%20celebration%20with%20Vivacious%20Event%20Planner%20%F0%9F%92%95", label: "Book" },
 ] as const;
 
 export const hero = {
   headline: "Your dream event, dressed in pink magic",
   support:
     "Mehndi · Nikkah · Birthdays · Parties — soft florals, sparkly lights, and a stage that feels like a fairytale.",
-  ctaPrimary: { label: "Plan my event", href: "/#inquiry" },
+  ctaPrimary: {
+    label: "Plan my event",
+    href: "https://wa.me/923244449229?text=Hello!%20I'd%20love%20to%20plan%20a%20cute%20celebration%20with%20Vivacious%20Event%20Planner%20%F0%9F%92%95",
+  },
   ctaSecondary: { label: "See the vibe", href: "/#decor" },
 } as const;
 
-export const decorItems = [
-  { id: "roses", label: "Fresh roses", emoji: "🌹" },
-  { id: "balloons", label: "Pastel balloons", emoji: "🎈" },
-  { id: "candles", label: "Fairy candles", emoji: "🕯️" },
-  { id: "ribbons", label: "Silk ribbons", emoji: "🎀" },
-  { id: "lanterns", label: "Glow lanterns", emoji: "🏮" },
-  { id: "confetti", label: "Confetti rain", emoji: "✨" },
+export const decorCategories = [
+  {
+    id: "florals",
+    title: "Florals",
+    line: "Arches, roses, and tables that bloom with the couple.",
+    film: "/images/gallery/gallery-4.webp",
+    types: [
+      { id: "arches", label: "Floral arches", image: "/images/gallery/gallery-4.webp" },
+      { id: "walls", label: "Rose walls", image: "/images/gallery/gallery-1.jpg" },
+      { id: "centers", label: "Table blooms", image: "/images/decor/centerpiece.jpg" },
+    ],
+  },
+  {
+    id: "balloons",
+    title: "Balloons",
+    line: "Foil props, pastel clusters, and a rain of colour.",
+    film: "/images/gallery/event-birthday.webp",
+    types: [
+      { id: "foil", label: "Themed foil", image: "/images/gallery/event-birthday.webp" },
+      { id: "clusters", label: "Balloon clusters", image: "/images/decor/balloons.jpg" },
+      { id: "confetti", label: "Confetti rain", image: "/images/decor/confetti.jpg" },
+    ],
+  },
+  {
+    id: "stage",
+    title: "Stage & drapes",
+    line: "Mandaps, silk, and seats dressed like a film set.",
+    film: "/images/gallery/gallery-5.jpg",
+    types: [
+      { id: "canopy", label: "Floral canopy", image: "/images/gallery/gallery-5.jpg" },
+      { id: "drapes", label: "Silk drapes", image: "/images/gallery/gallery-6.jpg" },
+      { id: "seats", label: "Royal seating", image: "/images/gallery/gallery-1.jpg" },
+    ],
+  },
+  {
+    id: "lights",
+    title: "Lights & glow",
+    line: "Fairy strings, brass lanterns, and candlelit hush.",
+    film: "/images/gallery/gallery-2.jpg",
+    types: [
+      { id: "fairy", label: "Fairy lights", image: "/images/gallery/gallery-2.jpg" },
+      { id: "lanterns", label: "Brass lanterns", image: "/images/gallery/gallery-5.jpg" },
+      { id: "chandeliers", label: "Crystal glow", image: "/images/gallery/gallery-3.jpg" },
+    ],
+  },
+  {
+    id: "lounge",
+    title: "Lounge & tables",
+    line: "Floor majlis, banquet rows, and a ceiling that sparkles.",
+    film: "/images/gallery/gallery-6.jpg",
+    types: [
+      { id: "majlis", label: "Floor seating", image: "/images/gallery/gallery-6.jpg" },
+      { id: "banquet", label: "Banquet tables", image: "/images/gallery/gallery-2.jpg" },
+      { id: "ceiling", label: "Ceiling install", image: "/images/gallery/gallery-3.jpg" },
+    ],
+  },
 ] as const;
 
 export const nikkahStages = [
