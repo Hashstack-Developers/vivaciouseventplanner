@@ -16,7 +16,7 @@ const nunito = Nunito({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const siteUrl = "https://vivaciouseventplanner.com";
+const siteUrl = "https://vivaciouseventplanner.online";
 const title = `${brand.name} | Wedding Decor, Nikkah, Mehndi & Parties`;
 const description =
   "Wedding decor, Nikkah ceremony, Mehndi events, birthday parties and more — based in Pakistan & Canada. Soft florals, sparkly lights, and stages that feel like a fairytale.";
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/images/og-image.jpg",
+        url: "https://vivaciouseventplanner.online/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: `${brand.name} — Wedding Decor | Nikkah | Mehndi | Birthday Parties`,
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/og-image.jpg"],
+    images: ["https://vivaciouseventplanner.online/images/og-image.jpg"],
   },
   robots: {
     index: true,
