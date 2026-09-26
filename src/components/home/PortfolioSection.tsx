@@ -90,7 +90,13 @@ export function PortfolioSection() {
               key={p.title}
               className="port-card relative h-64 w-full shrink-0 overflow-hidden rounded-[1.75rem] ring-2 ring-pink-200/70 md:h-[400px] md:w-[320px]"
             >
-              <Image src={p.image} alt={p.title} fill className="object-cover" sizes="320px" />
+              <Image
+                src={p.image}
+                alt={p.title}
+                fill
+                className="object-cover object-center"
+                sizes="320px"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--pink-deep)]/80 via-transparent to-transparent" />
               <div className="absolute bottom-0 p-5 text-white">
                 <h3 className="font-display text-xl font-bold">{p.title}</h3>

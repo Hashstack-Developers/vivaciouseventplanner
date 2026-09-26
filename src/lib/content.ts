@@ -6,7 +6,7 @@ export const brand = {
   tagline: "Cute celebrations, beautifully planned",
   storyLine: "From soft florals to disco nights — we dress every moment in magic",
   city: "Lahore",
-  country: "Pakistan",
+  country: "Pakistan & Canada",
 } as const;
 
 export const contact = {
@@ -53,11 +53,11 @@ export const decorCategories = [
     id: "florals",
     title: "Florals",
     line: "Arches, roses, and tables that bloom with the couple.",
-    film: "/images/gallery/gallery-4.webp",
+    film: "/images/gallery/wide-floral-cascade.jpg",
     types: [
-      { id: "arches", label: "Floral arches", image: "/images/gallery/gallery-4.webp" },
-      { id: "walls", label: "Rose walls", image: "/images/gallery/gallery-1.jpg" },
-      { id: "centers", label: "Table blooms", image: "/images/decor/centerpiece.jpg" },
+      { id: "arches", label: "Floral arches", image: "/images/gallery/wide-nikkah-arch.jpg" },
+      { id: "walls", label: "Rose walls", image: "/images/gallery/wide-floral-cascade.jpg" },
+      { id: "centers", label: "Table blooms", image: "/images/gallery/red-rose-centerpiece.jpg" },
     ],
   },
   {
@@ -75,33 +75,33 @@ export const decorCategories = [
     id: "stage",
     title: "Stage & drapes",
     line: "Mandaps, silk, and seats dressed like a film set.",
-    film: "/images/gallery/gallery-5.jpg",
+    film: "/images/gallery/wide-baat-pakki.jpg",
     types: [
-      { id: "canopy", label: "Floral canopy", image: "/images/gallery/gallery-5.jpg" },
-      { id: "drapes", label: "Silk drapes", image: "/images/gallery/gallery-6.jpg" },
-      { id: "seats", label: "Royal seating", image: "/images/gallery/gallery-1.jpg" },
+      { id: "canopy", label: "Floral canopy", image: "/images/gallery/wide-baat-pakki.jpg" },
+      { id: "drapes", label: "Silk drapes", image: "/images/gallery/wide-lounge.jpg" },
+      { id: "seats", label: "Royal seating", image: "/images/gallery/red-stage-reception.jpg" },
     ],
   },
   {
     id: "lights",
     title: "Lights & glow",
     line: "Fairy strings, brass lanterns, and candlelit hush.",
-    film: "/images/gallery/gallery-2.jpg",
+    film: "/images/gallery/wide-proposal.jpg",
     types: [
-      { id: "fairy", label: "Fairy lights", image: "/images/gallery/gallery-2.jpg" },
-      { id: "lanterns", label: "Brass lanterns", image: "/images/gallery/gallery-5.jpg" },
-      { id: "chandeliers", label: "Crystal glow", image: "/images/gallery/gallery-3.jpg" },
+      { id: "fairy", label: "Fairy lights", image: "/images/gallery/wide-proposal.jpg" },
+      { id: "lanterns", label: "Lantern glow", image: "/images/gallery/wide-entrance.jpg" },
+      { id: "chandeliers", label: "Crystal glow", image: "/images/gallery/wide-night-reception.jpg" },
     ],
   },
   {
     id: "lounge",
     title: "Lounge & tables",
     line: "Floor majlis, banquet rows, and a ceiling that sparkles.",
-    film: "/images/gallery/gallery-6.jpg",
+    film: "/images/gallery/wide-dining-canopy.jpg",
     types: [
-      { id: "majlis", label: "Floor seating", image: "/images/gallery/gallery-6.jpg" },
-      { id: "banquet", label: "Banquet tables", image: "/images/gallery/gallery-2.jpg" },
-      { id: "ceiling", label: "Ceiling install", image: "/images/gallery/gallery-3.jpg" },
+      { id: "majlis", label: "Lounge seating", image: "/images/gallery/wide-lounge.jpg" },
+      { id: "banquet", label: "Banquet tables", image: "/images/gallery/wide-garden-table.jpg" },
+      { id: "ceiling", label: "Ceiling install", image: "/images/gallery/wide-dining-canopy.jpg" },
     ],
   },
 ] as const;
@@ -146,13 +146,13 @@ export const services = [
     id: "mehndi",
     title: "Mehndi nights",
     body: "Colorful floors, dhol beats, and yellow-pink decor that dances with you.",
-    image: "/images/gallery/event-wedding.webp",
+    image: "/images/gallery/mehndi-marigold.jpg",
   },
   {
     id: "nikkah",
     title: "Nikkah ceremony",
     body: "Graceful stage, floral arch, and a sacred vibe full of soft light.",
-    image: "/images/gallery/gallery-2.jpg",
+    image: "/images/gallery/wide-nikkah-arch.jpg",
   },
   {
     id: "birthday",
@@ -164,19 +164,19 @@ export const services = [
     id: "walima",
     title: "Walima & receptions",
     body: "Grand tablescapes, candlelit glow, and guest flow that feels effortless.",
-    image: "/images/gallery/gallery-1.jpg",
+    image: "/images/gallery/wide-night-reception.jpg",
   },
   {
     id: "corporate",
     title: "Corporate soirées",
     body: "Elegant branding moments without losing the celebration sparkle.",
-    image: "/images/gallery/corporate.webp",
+    image: "/images/gallery/wide-dining-canopy.jpg",
   },
   {
     id: "decor",
     title: "Decor & production",
     body: "Florals, lights, stage, and every pretty object your moodboard dreams of.",
-    image: "/images/gallery/gallery-4.webp",
+    image: "/images/gallery/wide-floral-cascade.jpg",
   },
 ] as const;
 
@@ -197,34 +197,64 @@ export const processSteps = [
 
 export const portfolio = [
   {
+    title: "Grand entrance",
+    place: "Evening reception",
+    image: "/images/gallery/grand-entrance-arch.jpg",
+  },
+  {
+    title: "Marigold Mehndi",
+    place: "Home ceremony",
+    image: "/images/gallery/mehndi-marigold.jpg",
+  },
+  {
     title: "Blush Nikkah",
-    place: "Lahore banquet",
-    image: "/images/gallery/event-wedding.jpg",
+    place: "Garden lawn",
+    image: "/images/gallery/floral-arch-nikkah.jpg",
   },
   {
-    title: "Garden Mehndi",
-    place: "Farmhouse",
-    image: "/images/gallery/gallery-1.jpg",
+    title: "Baat Pakki night",
+    place: "Indoor stage",
+    image: "/images/gallery/baat-pakki-stage.jpg",
   },
   {
-    title: "Pink birthday",
-    place: "Private villa",
-    image: "/images/gallery/event-birthday.webp",
+    title: "Will you marry me",
+    place: "Twilight proposal",
+    image: "/images/gallery/proposal-marry-me.jpg",
   },
   {
-    title: "Disco reception",
-    place: "Rooftop",
-    image: "/images/gallery/gallery-3.jpg",
+    title: "Night reception",
+    place: "Outdoor dining",
+    image: "/images/gallery/night-reception-tables.jpg",
   },
   {
     title: "Candle walima",
-    place: "DHA",
-    image: "/images/gallery/gallery-2.jpg",
+    place: "Outdoor canopy",
+    image: "/images/gallery/outdoor-dining-canopy.jpg",
   },
   {
-    title: "Corporate glow",
-    place: "Hotel ballroom",
-    image: "/images/gallery/corporate.webp",
+    title: "Mauve lounge",
+    place: "Garden soirée",
+    image: "/images/gallery/outdoor-lounge-drapes.jpg",
+  },
+  {
+    title: "Floral cascade",
+    place: "Indoor venue",
+    image: "/images/gallery/floral-pillar-cascade.jpg",
+  },
+  {
+    title: "Red stage glow",
+    place: "Reception stage",
+    image: "/images/gallery/red-stage-reception.jpg",
+  },
+  {
+    title: "Rose centerpiece",
+    place: "Table detail",
+    image: "/images/gallery/red-rose-centerpiece.jpg",
+  },
+  {
+    title: "Garden tables",
+    place: "Lawn dinner",
+    image: "/images/gallery/garden-table-candelabra.jpg",
   },
 ] as const;
 
@@ -278,38 +308,42 @@ export const packages = {
 export const about = {
   headline: "We make celebrations look as cute as they feel",
   body: "Vivacious Event Planner is a Lahore-based team obsessed with pretty details — florals, lighting, stages, and guest-ready moments. From intimate Nikkah to sparkly parties, we plan with love and deliver with calm.",
-  image: "/images/about.jpg",
+  image: "/images/gallery/wide-entrance.jpg",
   leadership: [
     {
       name: "Decor dreams",
       role: "Creative lead",
       bio: "Moodboards, florals, and every floating pretty object.",
-      image: "/images/gallery/gallery-4.webp",
+      image: "/images/gallery/wide-floral-cascade.jpg",
     },
     {
       name: "Stage & lights",
       role: "Production lead",
       bio: "Nikkah stages, disco cues, and night-of glow.",
-      image: "/images/gallery/gallery-5.jpg",
+      image: "/images/gallery/red-stage-reception.jpg",
     },
     {
       name: "Guest care",
       role: "Experience manager",
       bio: "Sweet communication from first chat to last thank-you.",
-      image: "/images/gallery/gallery-6.jpg",
+      image: "/images/gallery/wide-garden-table.jpg",
     },
   ],
 } as const;
 
 export const galleryImages = [
-  { src: "/images/gallery/gallery-1.jpg", alt: "Wedding", caption: "Garden ceremony" },
-  { src: "/images/gallery/gallery-2.jpg", alt: "Reception", caption: "Soft glow" },
-  { src: "/images/gallery/gallery-3.jpg", alt: "Night", caption: "Party lights" },
-  { src: "/images/gallery/gallery-4.webp", alt: "Decor", caption: "Floral details" },
-  { src: "/images/gallery/gallery-5.jpg", alt: "Guests", caption: "Happy moments" },
-  { src: "/images/gallery/gallery-6.jpg", alt: "Tables", caption: "Pretty tables" },
-  { src: "/images/gallery/event-wedding.jpg", alt: "Wedding", caption: "Wedding night" },
-  { src: "/images/gallery/corporate.webp", alt: "Corporate", caption: "Corporate gala" },
+  { src: "/images/gallery/grand-entrance-arch.jpg", alt: "Entrance", caption: "Grand walk-in" },
+  { src: "/images/gallery/mehndi-marigold.jpg", alt: "Mehndi", caption: "Marigold Mehndi" },
+  { src: "/images/gallery/floral-arch-nikkah.jpg", alt: "Nikkah", caption: "Garden Nikkah arch" },
+  { src: "/images/gallery/baat-pakki-stage.jpg", alt: "Baat Pakki", caption: "Baat Pakki stage" },
+  { src: "/images/gallery/proposal-marry-me.jpg", alt: "Proposal", caption: "Twilight proposal" },
+  { src: "/images/gallery/night-reception-tables.jpg", alt: "Reception", caption: "Night reception" },
+  { src: "/images/gallery/outdoor-dining-canopy.jpg", alt: "Dining", caption: "Canopy dining" },
+  { src: "/images/gallery/outdoor-lounge-drapes.jpg", alt: "Lounge", caption: "Mauve lounge" },
+  { src: "/images/gallery/floral-pillar-cascade.jpg", alt: "Florals", caption: "Floral cascade" },
+  { src: "/images/gallery/red-stage-reception.jpg", alt: "Stage", caption: "Red stage glow" },
+  { src: "/images/gallery/red-rose-centerpiece.jpg", alt: "Centerpiece", caption: "Rose centerpiece" },
+  { src: "/images/gallery/garden-table-candelabra.jpg", alt: "Tables", caption: "Garden tables" },
   { src: "/images/gallery/event-birthday.webp", alt: "Birthday", caption: "Birthday cute" },
 ] as const;
 

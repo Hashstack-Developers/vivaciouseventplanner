@@ -95,19 +95,20 @@ export function DecorSection() {
         const hold = 1.2;
         shots.forEach((shotEl, i) => {
           if (i === 0) {
-            tl.fromTo(shotEl, { scale: 1 }, { scale: 1.12, duration: hold }, 0);
+            gsap.set(shotEl, { scale: 1, autoAlpha: 1 });
             return;
           }
           const at = i * hold;
+          // Soft crossfade only — full frame, no zoom crop
           tl.to(
             shots[i - 1],
-            { autoAlpha: 0, scale: 1.18, duration: hold * 0.5 },
+            { autoAlpha: 0, duration: hold * 0.65 },
             at - hold * 0.22,
           )
             .fromTo(
               shotEl,
-              { autoAlpha: 0, scale: 1.04 },
-              { autoAlpha: 1, scale: 1.12, duration: hold * 0.5 },
+              { autoAlpha: 0, scale: 1 },
+              { autoAlpha: 1, scale: 1, duration: hold * 0.65 },
               at - hold * 0.22,
             )
             .to(rows[i - 1], { autoAlpha: 0, y: -16, duration: hold * 0.35 }, at - hold * 0.18)
@@ -143,7 +144,7 @@ export function DecorSection() {
       ref={root}
       className="relative min-h-[100svh] overflow-hidden bg-[#1a0a10] text-white"
     >
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden bg-[#1a0a10]">
         {decorCategories.map((c) => (
           <img
             key={c.id}
@@ -179,13 +180,13 @@ export function DecorSection() {
               {c.types.map((t) => (
                 <article
                   key={t.id}
-                  className="relative h-28 w-[7.5rem] shrink-0 overflow-hidden rounded-xl ring-1 ring-white/25 md:h-40 md:w-52"
+                  className="relative h-28 w-[7.5rem] shrink-0 overflow-hidden rounded-xl bg-[#1a0a10] ring-1 ring-white/25 md:h-40 md:w-52"
                 >
                   <Image
                     src={t.image}
                     alt={t.label}
                     fill
-                    className="object-cover"
+                    className="object-cover object-center"
                     sizes="208px"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />

@@ -26,11 +26,12 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 md:h-[4.5rem] md:px-8">
         <Link href="/#hero" className="flex items-center gap-2.5">
           <Image
-            src="/images/logo.png"
+            src="/images/logo.jpg"
             alt={brand.name}
-            width={40}
-            height={40}
-            className="h-9 w-9 rounded-full object-contain ring-2 ring-pink-200/80"
+            width={48}
+            height={48}
+            priority
+            className="h-11 w-11 rounded-xl object-cover shadow-sm ring-2 ring-pink-200/80 md:h-12 md:w-12"
           />
           <span className="font-display text-lg font-bold tracking-tight md:text-xl">
             {brand.shortName}

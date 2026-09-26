@@ -84,18 +84,19 @@ export function ServicesSection() {
               key={s.id}
               className="service-slide glass-pink absolute inset-0 overflow-hidden"
             >
-              <div className="relative h-48 md:h-56">
+              <div className="relative h-52 bg-[#1a0a10] md:h-60">
                 <Image
                   src={s.image}
                   alt={s.title}
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   sizes="(max-width:768px) 100vw, 800px"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--pink-deep)]/70 to-transparent" />
-                <h3 className="absolute bottom-4 left-5 font-display text-2xl font-bold text-white md:text-3xl">
-                  {s.title}
-                </h3>
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--pink-deep)]/85 to-transparent pt-10">
+                  <h3 className="px-5 pb-4 font-display text-2xl font-bold text-white md:text-3xl">
+                    {s.title}
+                  </h3>
+                </div>
               </div>
               <p className="p-5 text-sm leading-relaxed text-[var(--ink-muted)] md:p-6 md:text-base">
                 {s.body}

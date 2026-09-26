@@ -24,18 +24,18 @@ export default function GalleryPage() {
           {galleryImages.map((img) => (
             <figure
               key={img.src}
-              className="mb-4 break-inside-avoid overflow-hidden rounded-[1.5rem] ring-2 ring-pink-100"
+              className="mb-4 break-inside-avoid overflow-hidden rounded-[1.5rem] bg-[#1a0a10] ring-2 ring-pink-100"
             >
-              <div className="relative aspect-[4/5] w-full">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className="object-cover transition duration-500 hover:scale-[1.03]"
-                  sizes="(max-width:768px) 100vw, 33vw"
-                />
-              </div>
-              <figcaption className="bg-white/80 px-4 py-3 text-sm font-semibold text-[var(--pink-deep)] backdrop-blur">
+              {/* Natural height — full photo, no crop / hover zoom */}
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={900}
+                height={1200}
+                className="h-auto w-full"
+                sizes="(max-width:768px) 100vw, 33vw"
+              />
+              <figcaption className="bg-white/90 px-4 py-3 text-sm font-semibold text-[var(--pink-deep)] backdrop-blur">
                 {img.caption}
               </figcaption>
             </figure>

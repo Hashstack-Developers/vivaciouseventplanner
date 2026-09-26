@@ -10,12 +10,12 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#fff5f8] to-[var(--cream)] pt-24">
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:px-8">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] ring-2 ring-pink-200">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#1a0a10] ring-2 ring-pink-200">
           <Image
             src={about.image}
             alt="About Vivacious"
             fill
-            className="object-cover"
+            className="object-cover object-center"
             sizes="(max-width:768px) 100vw, 50vw"
             priority
           />
@@ -40,12 +40,12 @@ export default function AboutPage() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {about.leadership.map((person) => (
             <article key={person.role} className="glass-pink overflow-hidden">
-              <div className="relative aspect-[4/3]">
+              <div className="relative aspect-[4/3] bg-[#1a0a10]">
                 <Image
                   src={person.image}
                   alt={person.name}
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   sizes="(max-width:768px) 100vw, 33vw"
                 />
               </div>

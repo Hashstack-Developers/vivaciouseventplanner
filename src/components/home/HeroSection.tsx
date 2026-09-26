@@ -17,27 +17,27 @@ import { dispatchParty } from "../../lib/nav-theme";
 
 const FILM = [
   {
-    src: "/images/hero-image.webp",
+    src: "/images/gallery/red-stage-reception.jpg",
     title: "The walk-in",
     line: "Every celebration starts with a first look.",
   },
   {
-    src: "/images/gallery/event-wedding.webp",
+    src: "/images/gallery/mehndi-marigold.jpg",
     title: "Mehndi nights",
     line: "Colour, dhol, and a floor that dances with you.",
   },
   {
-    src: "/images/gallery/gallery-2.jpg",
+    src: "/images/gallery/wide-nikkah-arch.jpg",
     title: "Nikkah vows",
     line: "A stage built like a film — florals, light, hush.",
   },
   {
-    src: "/images/gallery/event-birthday.webp",
+    src: "/images/gallery/wide-entrance.jpg",
     title: "Pretty parties",
-    line: "Birthdays and soirées dressed to feel unforgettable.",
+    line: "Entrances dressed to feel unforgettable.",
   },
   {
-    src: "/images/gallery/gallery-1.jpg",
+    src: "/images/gallery/wide-night-reception.jpg",
     title: "The afterglow",
     line: "Tables, candles, and the last slow song.",
   },
@@ -114,24 +114,21 @@ export function HeroSection() {
         const hold = 1.15;
         shots.forEach((shotEl, i) => {
           if (i === 0) {
-            tl.fromTo(
-              shotEl,
-              { scale: 1 },
-              { scale: 1.1, duration: hold, ease: "none" },
-              0,
-            );
+            // First shot stays full-frame — no zoom
+            gsap.set(shotEl, { scale: 1, autoAlpha: 1 });
             return;
           }
           const at = i * hold;
+          // Soft crossfade only — every shot enters and stays at full frame
           tl.to(
             shots[i - 1],
-            { autoAlpha: 0, scale: 1.16, duration: hold * 0.55, ease: "none" },
-            at - hold * 0.2,
+            { autoAlpha: 0, duration: hold * 0.7, ease: "none" },
+            at - hold * 0.25,
           ).fromTo(
             shotEl,
-            { autoAlpha: 0, scale: 1.02 },
-            { autoAlpha: 1, scale: 1.1, duration: hold * 0.55, ease: "none" },
-            at - hold * 0.2,
+            { autoAlpha: 0, scale: 1 },
+            { autoAlpha: 1, scale: 1, duration: hold * 0.7, ease: "none" },
+            at - hold * 0.25,
           );
         });
 
@@ -163,14 +160,14 @@ export function HeroSection() {
       ref={root}
       className="relative min-h-[100svh] overflow-hidden bg-[#1a0a10] text-white"
     >
-      {/* Film — scroll-scrubbed crossfade + Ken Burns */}
-      <div ref={filmRef} className="absolute inset-0 overflow-hidden">
+      {/* Film — full-bleed landscape shots */}
+      <div ref={filmRef} className="absolute inset-0 overflow-hidden bg-[#1a0a10]">
         {FILM.map((clip) => (
           <img
             key={clip.src}
             src={clip.src}
             alt={clip.title}
-            className="hero-film-shot absolute inset-0 h-full w-full object-cover object-[center_30%] will-change-transform"
+            className="hero-film-shot absolute inset-0 h-full w-full object-cover object-center will-change-transform"
             draggable={false}
           />
         ))}
@@ -236,7 +233,7 @@ export function HeroSection() {
             {FILM.map((clip, i) => (
               <div
                 key={clip.src}
-                className={`relative h-16 w-[4.5rem] shrink-0 overflow-hidden rounded-lg ring-2 transition md:h-20 md:w-24 ${
+                className={`relative h-16 w-[4.5rem] shrink-0 overflow-hidden rounded-lg bg-[#1a0a10] ring-2 transition md:h-20 md:w-24 ${
                   shot === i
                     ? "ring-pink-300"
                     : "ring-white/25 opacity-70"
@@ -246,7 +243,7 @@ export function HeroSection() {
                   src={clip.src}
                   alt=""
                   fill
-                  className="object-cover"
+                  className="object-cover object-center"
                   sizes="96px"
                 />
                 <span className="absolute bottom-0.5 left-1 text-[9px] font-bold text-white drop-shadow">
